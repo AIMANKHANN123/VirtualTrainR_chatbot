@@ -1,0 +1,103 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>VirtualTrainR Embed Test</title>
+<style>
+body { margin:0; background:#fff; }
+
+/* Floating chatbot container */
+#chatbot-container {
+    display: none;
+    position: fixed;
+    bottom: 80px;
+    right: 30px;
+    width: 480px;
+    height: 550px;
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0px 5px 20px rgba(0,0,0,0.3);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header inside chatbot */
+#chatbot-header {
+    background: linear-gradient(135deg, #7E498B, #9b59b6);
+    color: white;
+    font-weight: bold;
+    text-align: center;
+    padding: 10px;
+    font-size: 18px;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    flex: 0 0 auto;
+}
+
+/* Iframe container with scroll */
+#chatbot-iframe {
+    flex: 1 1 auto;
+    border: none;
+    width: 100%;
+    overflow: auto;   /* allows scrolling */
+}
+
+/* Floating purple button */
+#chatbot-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 30px;
+    background: #7E498B;
+    color: white;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    font-size: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0px 5px 10px rgba(0,0,0,0.2);
+    z-index: 10000;
+    transition: bottom 0.3s ease, background 0.3s ease;
+}
+#chatbot-toggle:hover {
+    background: #5a2c63;
+}
+</style>
+</head>
+<body>
+
+<!-- Floating Chatbot Window -->
+<div id="chatbot-container">
+    <div id="chatbot-header">Virtual TrainR Assistant</div>
+    <iframe
+        id="chatbot-iframe"
+        src="https://aimanathar-aima-chatbot.hf.space?__theme=light"
+        loading="lazy">
+    </iframe>
+</div>
+
+<!-- Floating Toggle Button -->
+<div id="chatbot-toggle" onclick="toggleChat()">💬</div>
+
+<script>
+function toggleChat() {
+    var chat = document.getElementById("chatbot-container");
+    var button = document.getElementById("chatbot-toggle");
+
+    if (chat.style.display === "none" || chat.style.display === "") {
+        chat.style.display = "flex";  
+        button.style.bottom = "10px";   // button thoda neeche shift
+    } else {
+        chat.style.display = "none";
+        button.style.bottom = "20px";   // button original position
+    }
+}
+</script>
+
+</body>
+</html>
